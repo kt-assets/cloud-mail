@@ -6,8 +6,8 @@ compatibility_date = "2025-06-04"
 enabled = true
 
 [[routes]]
-pattern = "${CUSTOM_DOMAIN}"
-custom_domain = true
+pattern = "${CUSTOM_DOMAIN}/*"
+zone_name = "${CUSTOM_DOMAIN_ZONE}"
 
 [[d1_databases]]
 binding = "db"

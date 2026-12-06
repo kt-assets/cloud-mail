@@ -16,6 +16,7 @@ jobs:
     env:
       NAME: ${{ secrets.NAME || vars.NAME || 'cloud-mail' }}
       CUSTOM_DOMAIN: ${{ secrets.CUSTOM_DOMAIN || vars.CUSTOM_DOMAIN }}
+      CUSTOM_DOMAIN_ZONE: ${{ vars.CUSTOM_DOMAIN_ZONE }}
       DOMAIN: ${{ secrets.DOMAIN || vars.DOMAIN }}
       ADMIN: ${{ secrets.ADMIN || vars.ADMIN }}
       PASSWORD: ${{ secrets.PASSWORD || vars.PASSWORD }}
@@ -92,6 +93,9 @@ jobs:
           
           if [ -z "$CUSTOM_DOMAIN" ]; then
             echo "::warning:: CUSTOM_DOMAIN variable is not set."
+          elif [ -z "$CUSTOM_DOMAIN_ZONE" ]; then
+            echo "::error:: CUSTOM_DOMAIN_ZONE must be set when CUSTOM_DOMAIN is set."
+            exit 1
           fi
           
           CONFIG_FILE="wrangler-action.toml"
@@ -118,6 +122,7 @@ jobs:
 
           sed -i "s|\${NAME}|${NAME}|g" "$CONFIG_FILE"
           sed -i "s|\${CUSTOM_DOMAIN}|${CUSTOM_DOMAIN}|g" "$CONFIG_FILE"
+          sed -i "s|\${CUSTOM_DOMAIN_ZONE}|${CUSTOM_DOMAIN_ZONE}|g" "$CONFIG_FILE"
           sed -i "s|\"\${DOMAIN}\"|${DOMAIN}|g" "$CONFIG_FILE"
           sed -i "s|\${ADMIN}|${ADMIN}|g" "$CONFIG_FILE"
           sed -i "s|\${PASSWORD}|${PASSWORD}|g" "$CONFIG_FILE"
